@@ -1,0 +1,33 @@
+erDiagram
+    USERS {
+        bigint id PK
+        string name
+        string email
+        string password
+    }
+
+    CATEGORIES {
+        bigint id PK
+        bigint user_id FK
+        string name
+        string type
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TRANSACTIONS {
+        bigint id PK
+        bigint user_id FK
+        bigint category_id FK
+        string type
+        string title
+        decimal amount
+        date transaction_date
+        text description
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    USERS ||--o{ CATEGORIES : owns
+    USERS ||--o{ TRANSACTIONS : records
+    CATEGORIES o|--o{ TRANSACTIONS : classifies

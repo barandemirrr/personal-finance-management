@@ -1,0 +1,35 @@
+classDiagram
+    class User {
+        +id
+        +name
+        +email
+        +password
+        +categories()
+        +transactions()
+    }
+
+    class Category {
+        +id
+        +user_id
+        +name
+        +type
+        +user()
+        +transactions()
+    }
+
+    class Transaction {
+        +id
+        +user_id
+        +category_id
+        +type
+        +title
+        +amount
+        +transaction_date
+        +description
+        +user()
+        +category()
+    }
+
+    User "1" --> "*" Category : owns
+    User "1" --> "*" Transaction : records
+    Category "1" --> "*" Transaction : classifies
